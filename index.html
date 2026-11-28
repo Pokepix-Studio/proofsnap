@@ -24,7 +24,6 @@
         <a href="#pricing" data-en="Pricing" data-vi="Bảng giá">Pricing</a>
         <a href="./support.html" data-en="Support" data-vi="Hỗ trợ">Support</a>
         <a href="./privacy.html" data-en="Privacy" data-vi="Quyền riêng tư">Privacy</a>
-        <button id="langToggle" class="lang-pill" type="button">🇺🇸 EN / VI</button>
       </nav>
     </div>
   </header>
@@ -150,6 +149,7 @@
         <a href="./support.html">Support</a>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./terms.html">Terms of Use</a>
+        <button id="langToggle" class="lang-pill" type="button">Tiếng Việt</button>
       </div>
     </div>
   </footer>
@@ -160,10 +160,11 @@
       let current = "en";
       btn.addEventListener("click", function () {
         current = current === "en" ? "vi" : "en";
+        document.documentElement.lang = current;
         document.querySelectorAll("[data-en][data-vi]").forEach(function (el) {
           el.innerHTML = el.getAttribute("data-" + current);
         });
-        btn.textContent = current === "en" ? "🇺🇸 EN / VI" : "🇻🇳 VI / EN";
+        btn.textContent = current === "en" ? "Tiếng Việt" : "English";
       });
     })();
   </script>
